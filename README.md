@@ -1,59 +1,62 @@
-# SpartanIncludeTest
+# Spartan UI Module Resolution Issue
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.4.
+## Overview
 
-## Development server
+This repository provides a minimal reproduction case for issue [#993](https://github.com/spartan-ng/spartan/issues/993) in the Spartan UI library. The issue demonstrates a module resolution failure when the `"include"` property is configured in `tsconfig.json`.
 
-To start a local development server, run:
+## Environment
 
-```bash
-ng serve
+- **Angular Version:** `20.3.0`
+- **Spartan UI Version:** `^0.0.1-alpha.553`
+
+## Steps to Reproduce
+
+1. Create a new Angular workspace without an initial application:
+
+   ```bash
+   ng new my-workspace --no-create-application
+   ```
+
+2. Modify `tsconfig.json` by removing the following configuration:
+
+   ```json
+   "files": [],
+   "references": [
+       {
+       "path": "./projects/test-app/tsconfig.app.json"
+       },
+       {
+       "path": "./projects/test-app/tsconfig.spec.json"
+       }
+   ]
+   ```
+
+3. Install the Spartan UI CLI package:
+
+   ```bash
+   npm i -D @spartan-ng/cli
+   ```
+
+4. Generate a Spartan UI component (e.g., form-field) using the Angular CLI:
+
+   ```bash
+   ng g @spartan-ng/cli:ui formfield
+   ```
+
+5. Import the component module in `app.ts`:
+
+   ```typescript
+   import { HlmFormFieldImports } from '@spartan-ng/helm/form-field';
+   ```
+
+## Expected Behavior
+
+The module import should resolve successfully without errors.
+
+## Actual Behavior
+
+TypeScript reports the following error:
+
 ```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+Cannot find module '@spartan-ng/helm/form-field' or its corresponding type declarations.ts(2307)
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
