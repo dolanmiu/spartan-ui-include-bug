@@ -1,0 +1,4 @@
+{
+  "componentsPath": "projects/primitives",
+  "importAlias": "@spartan-ng/helm"
+}
